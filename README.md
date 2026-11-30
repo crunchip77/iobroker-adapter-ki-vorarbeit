@@ -15,14 +15,16 @@ Live-Regeln bleiben:
 
 ## Was zuerst tun? (Priorität)
 
-| Aufwand | Maßnahme | Warum |
-|--------|----------|--------|
-| **Klein, schnell** | Ein Prompt/Skill + eine klare Einstiegsseite „Adapter-Idee prüfen“ | Sitzt dort, wo KI-Nutzer **heute** starten (ChatGPT, Claude, Copilot, Cursor, …) — nicht im Forum |
-| **Mittel** | Adapter Creator: Suche + Pflichtfragen **vor** dem Gerüst | Fängt CLI/Web-Nutzer und KIs, die `npx @iobroker/create-adapter` vorschlagen |
-| **Mittel** | Repo-PR-Template + Ähnlichkeits-Hinweis | Einzige harte Schleuse, die fast alle noch passieren (Latest-Antrag) |
-| **Dauerhaft** | AdapterRequests als Claim vor „Add to latest“ | Transparenz; weniger Doppelarbeit beim *nächsten* Adapter |
+| Aufwand | Maßnahme | Warum | In diesem Repo |
+|--------|----------|--------|----------------|
+| **Klein, schnell** | Skill/Prompt in jede KI (plus später eine Seite auf iobroker.dev) | Sitzt dort, wo Nutzer **heute** starten — nicht im Forum | `skill-ai-adapter-*.md` |
+| **Mittel** | Adapter Creator: Suche + Pflichtfragen **vor** dem Gerüst | Fängt CLI/Web und KIs, die `npx @iobroker/create-adapter` vorschlagen | noch **nicht** gebaut (Creator/Portal) |
+| **Mittel** | Latest-PR-Template: Suche + ähnlicher Adapter + AdapterRequests-Link | Harte Schleuse beim Antrag; Duplikate werden **heute nicht automatisch** abgelehnt | `github/PULL_REQUEST_TEMPLATE-latest-repo.md` |
+| **Dauerhaft** | AdapterRequests als Claim (Kommentar „ich baue das“) vor „Add to latest“ | Transparenz; dieselbe Hürde wie die Zeile darüber, nur früher | `github/ISSUE_TEMPLATE-adapter_requests.yml` |
 
-Forum allein trägt das nicht. Als Kanal nur: Link hierher, angepinnt in Entwicklung / Telegram.
+Zeile 3 und 4 sind **eine** Prozesskette (Request beanspruchen → im Latest-PR verlinken), kein Entweder-oder.
+
+Forum allein trägt das nicht. Als Kanal nur: Link hierher.
 
 ---
 

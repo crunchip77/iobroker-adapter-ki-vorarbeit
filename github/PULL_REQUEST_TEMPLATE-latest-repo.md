@@ -15,10 +15,10 @@ Existing checklist kept; uniqueness + portal links added.
 **Not a duplicate / claimed request**
 
 - [ ] I searched the adapter list, npm, GitHub, and [AdapterRequests](https://github.com/ioBroker/AdapterRequests/issues) (open and closed)
-- [ ] AdapterRequests issue (required for a **new** adapter): <!-- https://github.com/ioBroker/AdapterRequests/issues/NNNN -->
+- [ ] AdapterRequests issue (required for a **new** adapter): https://github.com/ioBroker/AdapterRequests/issues/____
 - [ ] Similar existing adapters I considered, and why this is not an extension of them:
 
-<!-- If this PR only adds a true extension already living in another repo, say so and skip a new AdapterRequests issue. -->
+_(If this only lists an adapter that already lived elsewhere and is not a new project, say so and skip a new AdapterRequests issue.)_
 
 **Checklist**
 

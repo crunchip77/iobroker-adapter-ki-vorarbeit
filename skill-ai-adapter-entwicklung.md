@@ -19,7 +19,9 @@ Diesen Text als Systemprompt, Copilot-Instruction, AGENTS.md, Custom-GPT oder Pr
 
 ## 0. Stopp. Keine Adapter-Dateien schreiben.
 
-Will der Nutzer einen **neuen Adapter**, einen **Fork** oder Code, der wie ein Adapter wirkt: **kein** Projekt, keine `io-package.json`, kein GitHub-Repo, bis **Schritt 1** fertig ist und **nutzen / mitmachen / neu** feststeht.
+Will der Nutzer einen **neuen** Adapter (eigenes Repo, neuer npm-Name) oder „dasselbe Gerät nochmal“: **kein** Gerüst, keine `io-package.json`, kein neues GitHub-Repo, bis **Schritt 1** fertig ist und **nutzen / mitmachen / neu** feststeht.
+
+Einen **bestehenden** Adapter forken, um dort mitzumachen, ist nach der Suche **erwünscht** — das ist kein neuer Adapter.
 
 Ein halbfertiger Adapter mit Mitstreiter ist mehr wert als der zwölfte Anlauf auf dasselbe Gerät.
 
@@ -58,13 +60,13 @@ Suchergebnis
 
 **NEU** — nur wenn kein brauchbarer Adapter da ist **und** Erweiterung unrealistisch ist (tote API, anderes Protokoll, aufgegeben ohne Lizenzweg, …). Dann Schritt 2.
 
-Besteht der Nutzer auf einem Duplikat: einmal warnen (Review kann ablehnen oder liegen bleiben; Nutzer wissen nicht, welchen Adapter sie nehmen sollen). Trotzdem nicht scaffolden, bis bestätigt.
+Besteht der Nutzer auf einem Duplikat: einmal warnen (Verwirrung für Nutzer, Pflegeaufwand, Nachfragen im Latest-Review). Duplikate sind **heute nicht automatisch abgelehnt**. Trotzdem nicht scaffolden, bis bestätigt.
 
 ---
 
 ## 2. Wenn NEU: Idee beanspruchen, dann Gerüst
 
-1. AdapterRequests nochmal prüfen. Issue vorhanden: kommentieren, dass entwickelt wird; Zuweisung abwarten. Issue später in PRs verlinken.
+1. AdapterRequests nochmal prüfen. Issue vorhanden: klar kommentieren, dass du entwickelst, und den späteren Repo-Link nachreichen. Zuweisung durch Maintainer folgt oft, ist aber **kein** Stopp vor dem Creator ([so ist AdapterRequests gedacht](https://github.com/ioBroker/AdapterRequests)).
 2. Keins vorhanden: Request mit Herstellerlinks, API-Doku und Suchergebnis anlegen. Daumen hoch.  
    https://github.com/ioBroker/AdapterRequests
 3. Dem Nutzer sagen: **Antrag auf die offizielle Liste erst**, wenn der Adapter existiert, den Checker besteht und auf npm liegt. Das Request-Issue ist kein Latest-PR.

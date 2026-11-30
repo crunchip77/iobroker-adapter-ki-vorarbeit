@@ -19,7 +19,9 @@ Use this text as a system prompt, Copilot instruction, AGENTS.md, custom GPT, or
 
 ## 0. Stop. Do not write adapter files yet.
 
-When the user wants a **new adapter**, a **fork of an adapter**, or **code that behaves like an adapter**, you **must not** create a project, `io-package.json`, or GitHub repo until you have finished **Step 1** and the user has chosen **use / contribute / new**.
+When the user wants a **new** adapter (own repo, new npm name) or “the same device again”: **do not** scaffold, create `io-package.json`, or a new GitHub repo until **Step 1** is done and they have chosen **use / contribute / new**.
+
+Forking an **existing** adapter to contribute is the **wanted** outcome after search — that is not a new adapter.
 
 A twelfth adapter for the same device is worse than a half-finished adapter that needs a co-maintainer.
 
@@ -58,15 +60,15 @@ Search result
 
 **NEW** — only if search found no usable adapter **and** extending one is not realistic (dead API, different protocol, abandoned with no license path, etc.). Then go to Step 2.
 
-If the user insists on a duplicate, warn once: latest/stable review may reject or stall duplicates; users will not know which adapter to install. Still do not scaffold until they confirm.
+If the user insists on a duplicate, warn once (user confusion, extra maintenance, questions in the latest review). Duplicates are **not automatically rejected** today. Still do not scaffold until they confirm.
 
 ---
 
 ## 2. If NEW: claim the idea before scaffolding
 
-1. Check AdapterRequests again. If an issue exists: comment that you will develop it; wait to be assigned. Link the issue in later PRs.
+1. Check AdapterRequests again. If an issue exists: comment that you are developing it and add the repo link when it exists. Assignment by maintainers often follows; it is **not** a gate before the creator ([AdapterRequests README](https://github.com/ioBroker/AdapterRequests)).
 2. If none exists: open a request with manufacturer links, API docs, and the search result. Vote with thumbs-up.  
-   Template repo: https://github.com/ioBroker/AdapterRequests
+   https://github.com/ioBroker/AdapterRequests
 3. Tell the user: **do not apply for the official repository until the adapter exists, passes the checker, and is on npm.** The request issue is not a latest-PR.
 
 Questions belong in the [developer forum](https://forum.iobroker.net/category/8/entwicklung) or the Telegram/Discord links on https://www.iobroker.dev/ — not as issues on unrelated adapters.

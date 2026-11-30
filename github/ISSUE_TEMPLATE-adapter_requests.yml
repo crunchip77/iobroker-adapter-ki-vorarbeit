@@ -41,8 +41,6 @@ body:
           required: true
         - label: ioBroker forum (https://forum.iobroker.net/)
           required: false
-    validations:
-      required: true
 
   - type: textarea
     id: similar_found
@@ -59,8 +57,7 @@ body:
       label: What do you want to happen?
       options:
         - I am asking whether someone else can build this
-        - I will develop a new adapter (I will comment here and wait to be assigned)
-        - I will contribute to / extend an existing adapter instead of a new one
+        - I will develop a new adapter (I will comment on this issue when I start)
         - I only want to record demand (vote/watch)
     validations:
       required: true
@@ -69,7 +66,7 @@ body:
     id: why_not_extend
     attributes:
       label: If you plan a new adapter — why not extend an existing one?
-      description: Required when intent is "I will develop a new adapter". Abandoned without license path, different protocol, dead upstream API, etc.
+      description: Fill this if you will develop a new adapter (GitHub cannot make it required only then). Abandoned without license path, different protocol, dead upstream API, etc. If an existing adapter already fits, close this and contribute there instead.
       placeholder: Existing adapter X uses cloud API Y; we need local protocol Z which that repo cannot take without a breaking rewrite.
     validations:
       required: false
@@ -154,7 +151,7 @@ body:
       value: |
         ### If you will develop this yourself
 
-        1. Comment on **this** issue that you started work; wait to be assigned.
+        1. Comment on **this** issue that you started work (assignment by maintainers often follows; it is not a gate).
         2. Scaffold **only** with the Adapter Creator: https://www.iobroker.dev/create-adapter or `npx @iobroker/create-adapter@latest`
         3. Follow https://github.com/Jey-Cee/iobroker-ai-developer-guide if you use AI.
         4. Before latest: Adapter Check https://www.iobroker.dev/adapter-check and https://adapter-check.iobroker.in/
