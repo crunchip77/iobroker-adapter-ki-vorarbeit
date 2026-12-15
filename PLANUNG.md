@@ -50,6 +50,10 @@ Model-Anbieter (OpenAI/Anthropic) = **zusätzlich**; Alltagshebel: Portal, Creat
 | #20–#22 | WIP-Changelog, Fork-CI, Issues; ticaki: Release/Git-Regeln | pr-bestehende-adapter.md ✓ |
 | #21 ticaki | Ausführliche Maintainer-AGENTS vs. Kurz-PR-Doku | nur allgemeine Punkte im Repo; Rest als Vorbild |
 | #24 Bluefox | create-adapter überarbeitet; example-AGENTS als Entwurf, SPOF später Core | Verlinkt in [REGELWERK.md](REGELWERK.md); Planungs-Repo als möglicher Input |
+| #26–#30 | Vergleich Planungs-/example-AGENTS; EN Kommentare, 11 Sprachen; PRs example | [AGENTS.md](AGENTS.md) angeglichen |
+| #27–#28 mcm1957 | Lesbare Links; Forum verlinkt `AGENTS.md` → agents.md — Code/Backticks | URLs in README/REGELWERK |
+| #29 OliverIO | `npm run translate` unzuverlässig | AGENTS: translate + KI-Nachkontrolle (#31 Bluefox) |
+| #31 Bluefox | example-URL; wartet auf PRs; Translate-Workflow | PR-Ziel: ioBroker.example |
 
 - **Hinweise allein** (Forum, isolierter Guide) greifen oft nicht — Einstieg ist der Chat.
 - **Primärer Hebel:** Regeln **mit** dem Creator ins Repo legen (`AGENTS.md` / `CLAUDE.md`).
@@ -60,7 +64,7 @@ Model-Anbieter (OpenAI/Anthropic) = **zusätzlich**; Alltagshebel: Portal, Creat
 
 ## Nächste sinnvolle Schritte **nur in diesem Repo**
 
-- `SKILL-KURZ` und lange Skills an Leitlinie halten (Creator-AGENTS als Ziel benennen, wenn umgesetzt).
+- `SKILL-KURZ` und lange Skills an example-[AGENTS.md](https://github.com/ioBroker/ioBroker.example/blob/master/TypeScriptReact/AGENTS.md) halten; **PRs** dorthin (ticaki: History, `common.states`).
 - Optional: `beispiele/` mit 1–2 anonymen „Suche → mitmachen“-Fällen.
 - Forum #86080 weiter nur lesen; keine offiziellen PRs von hier.
 

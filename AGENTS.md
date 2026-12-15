@@ -1,7 +1,9 @@
 # AGENTS.md — ioBroker-Adapterbau
 
 > Kompakte Agent-Anweisung für dieses Planungs-Repo und für `ioBroker.*`-Projekte.  
-> Ergänzt [SKILL-KURZ.md](SKILL-KURZ.md) und die langen Skills — ersetzt sie nicht. Bei Widerspruch: **live** [iobroker.dev](https://www.iobroker.dev/), [Repositories-README](https://github.com/ioBroker/ioBroker.repositories/blob/master/README.md), [AI-Guide](https://github.com/Jey-Cee/iobroker-ai-developer-guide).
+> Ergänzt [SKILL-KURZ.md](SKILL-KURZ.md) und die langen Skills — ersetzt sie nicht.  
+> **Neue Adapter aus dem Creator:** maßgeblich die offizielle Vorlage [ioBroker.example TypeScriptReact/AGENTS.md](https://github.com/ioBroker/ioBroker.example/blob/master/TypeScriptReact/AGENTS.md) (Entwurf; PRs dorthin).  
+> Bei Widerspruch: **live** [iobroker.dev](https://www.iobroker.dev/), [Repositories-README](https://github.com/ioBroker/ioBroker.repositories/blob/master/README.md), [AI-Guide](https://github.com/Jey-Cee/iobroker-ai-developer-guide).
 
 ---
 
@@ -59,21 +61,22 @@ Danach erst Geräte-Logik, Tests, README — keine zweite Projektstruktur erfind
 |--------|-----|
 | Basis | `@iobroker/adapter-core`, `async`/`await`, keine Callbacks |
 | Admin | **admin3** = `admin/jsonConfig.json` (+ i18n); Pflicht bei **neuen** Adaptern laut [repositories-README](https://github.com/ioBroker/ioBroker.repositories/blob/master/README.md). **Keine** neue `index_m.html` / Materialize |
-| i18n | `admin/i18n/<lang>/translations.json`; neue Texte mindestens **en + de**; kein `words.js` |
+| i18n | `admin/i18n/<lang>/translations.json`; neue Texte **englisch**; alle **11** ioBroker-Sprachen (`en`, `de`, `ru`, `pt`, `nl`, `fr`, `it`, `es`, `pl`, `uk`, `zh-cn`) — `npm run translate`, danach prüfen ob noch Englisch in anderen Sprachen steht und ggf. selbst übersetzen (Forum #29/#31); kein `words.js` |
 | Objekte | `device` / `channel` / `folder` → `state` auf letzter Ebene; **alle** Eltern anlegen; IDs `A-Za-z0-9-_` |
 | Rollen | Gültige [State Roles](https://www.iobroker.com/docs/dev/stateroles.md) — nicht überall `role: "state"` |
 | Timer | `this.setTimeout` / `this.setInterval`; in **`onUnload`** alles räumen (**Compact Mode** testen) |
 | Ende | Kein `process.exit()` — `this.terminate()` (adapter-core) |
-| States | `setObjectNotExists` / `extendObject` (in Code: `*Async`) statt blind `setObject`; **ack** beachten (`true` = Wert, `false` = Befehl) |
+| States | `setObjectNotExists` / `extendObject` (in Code: `*Async`) statt blind `setObject`; **`common.states` ersetzen:** erst `extendObjectAsync` mit `states: null`, dann neue Liste; **ack** beachten (`true` = Wert, `false` = Befehl) |
 | Secrets | `encryptedNative` + `protectedNative`; nie Passwörter ins Log |
 | Verbindung | Bei Verbindung zu Fremdsystem: `connectionType` in `common` (falls passend) + `info.connection`-State (im io-package/`objects` wie Creator) und Wert **laufend** setzen (`setConnectionState` bzw. State) — Admin grün/gelb/rot |
 | Config-Namen | Eigener Server: `port`, `bind` / `v6bind`; **Ziel-IP:** `ip`, nicht `bind` |
 | Dateien | Eigene Dateien über ioBroker-Dateispeicher, nicht `/opt/iobroker` selbst bauen |
-| README/Logs | README **englisch**; Logs englisch; keine `npm install`-Install-Anleitung im README |
+| Sprache im Repo | Code, **Kommentare**, Commits, README, Logs **englisch** (Review/Wartung; Forum #26/#27) |
+| README | Englisch; keine `npm install`-Install-Anleitung im README |
 | TypeScript | Strikte Typen, kein unnötiges `any`; JS mit JSDoc |
 | Fehler | `try`/`catch`, `this.log.error`/`warn` mit **kurzem Kontext** |
+| Git | **Kein** amend/rebase/force-push ohne **ausdrückliche** Nutzerfreigabe (ticaki / example-Vorlage) |
 | Diff | **Minimal** — funktionierenden Bestand außerhalb der Aufgabe nicht umschreiben |
-| Kommentare im Code | **Deutsch**, beginnerfreundlich (Warum, nicht nur Was) |
 
 Scripts/Deps/`package.json`-Scripts am **bestehenden Repo** ausrichten; Mocha-`test`-Scripts nicht umbauen.
 
@@ -82,7 +85,7 @@ Scripts/Deps/`package.json`-Scripts am **bestehenden Repo** ausrichten; Mocha-`t
 ## 3. Test, Release, Latest
 
 - GitHub Actions (Paket + Integration) **grün** vor Veröffentlichung  
-- ESLint: `@iobroker/eslint-config` (bei Community-Volladaptern: `community-adapter-eslint.mdc`)  
+- ESLint: `@iobroker/eslint-config`  
 - Release: `@alcalzone/release-script`, Changelog `### **WORK IN PROGRESS**`, `common.news` nur für Versionen auf npm — **nur der Mensch** startet das Release-Skript (KI nicht, kein Dry-Run)  
 - Eigene Releases: `@iobroker/testing` ≥ **6.3.4**, ggf. `@iobroker/legacy-testing` **4.0.7**  
 - Adapter Check: https://www.iobroker.dev/adapter-check · https://adapter-check.iobroker.in/ · `npx @iobroker/repochecker <repo>`  
@@ -111,3 +114,4 @@ Scripts/Deps/`package.json`-Scripts am **bestehenden Repo** ausrichten; Mocha-`t
 | Chat-Starter (lokal) | `iobroker-dev/.cursor/prompts.md` am Entwicklungs-PC |
 | Cursor Rules (lokal) | `~/.cursor/rules/` + `iobroker-dev/.cursor/rules/` |
 | Review | [REVIEW_CHECKLIST.md](https://github.com/ioBroker/ioBroker.repositories/blob/master/REVIEW_CHECKLIST.md) |
+| Offizielle Creator-AGENTS (Entwurf) | [ioBroker.example/TypeScriptReact/AGENTS.md](https://github.com/ioBroker/ioBroker.example/blob/master/TypeScriptReact/AGENTS.md) |

@@ -41,7 +41,7 @@ Einbau in offizielle Repos liegt bei den Verantwortlichen, nicht an diesem Planu
 | Datei | Wozu |
 |-------|------|
 | [REGELWERK.md](REGELWERK.md) | Welche Datei für welchen Weg |
-| [AGENTS.md](AGENTS.md) | Agent-Anweisung (Suche → Creator → Code → Latest) |
+| [AGENTS.md](AGENTS.md) | Agent-Kurzanweisung (angeglichen an example-AGENTS; PR-Mithelfen separat) |
 | [pr-bestehende-adapter.md](pr-bestehende-adapter.md) | PR/Fork am bestehenden Adapter-Repo |
 | [SKILL-KURZ.md](SKILL-KURZ.md) | Eine Seite zum Kopieren in die KI |
 | [skill-ai-adapter-entwicklung.md](skill-ai-adapter-entwicklung.md) | Skill, Deutsch |

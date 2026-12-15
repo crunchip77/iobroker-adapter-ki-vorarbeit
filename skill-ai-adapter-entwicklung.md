@@ -2,7 +2,7 @@
 
 Diesen Text als Systemprompt, Copilot-Instruction, AGENTS.md, Custom-GPT oder Projektanweisung verwenden. **Nicht** an einen Editor oder Hersteller gebunden.
 
-**Im Repository (nicht nur Chat):** [REGELWERK.md](REGELWERK.md) · [AGENTS.md](AGENTS.md) (neuer Adapter) · [pr-bestehende-adapter.md](pr-bestehende-adapter.md) (PR). Kopieren: [SKILL-KURZ.md](SKILL-KURZ.md).
+**Im Repository (nicht nur Chat):** [REGELWERK.md](REGELWERK.md) · [AGENTS.md](AGENTS.md) (Kurz; neuer Adapter) · [example-AGENTS](https://github.com/ioBroker/ioBroker.example/blob/master/TypeScriptReact/AGENTS.md) (Creator-Entwurf) · [pr-bestehende-adapter.md](pr-bestehende-adapter.md) (PR). Kopieren: [SKILL-KURZ.md](SKILL-KURZ.md).
 
 **Live-Regeln gewinnen.** Widerspricht dieser Skill den Portalen, gilt die aktuelle Seite.
 
@@ -144,7 +144,7 @@ Externe Verbindung: `info.connection` (Objekt in io-package), damit Admin grün/
 
 - Lokal: [dev-server](https://www.iobroker.com/docs/dev/devserver.md) — nicht die Produktiv-Wohnung.
 - Tests: https://www.iobroker.com/docs/dev/adaptertesting.md — Actions **grün**, bevor Nutzer oder npm.
-- Übersetzungen: englische i18n-Quelle; `npm run translate`; Weblate (https://github.com/ioBrokerTranslator/doc).
+- Übersetzungen: neue Texte **englisch**; alle **11** Sprachen in `admin/i18n/` — `npm run translate`, danach prüfen ob noch Englisch in anderen Sprachen steht und ggf. selbst übersetzen (`npm run translate` ist nicht immer zuverlässig, Forum #29/#31); Weblate (https://github.com/ioBrokerTranslator/doc).
 - Type Detector: Tool auf https://www.iobroker.dev/ (Login).
 
 ---
