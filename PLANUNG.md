@@ -53,7 +53,8 @@ Model-Anbieter (OpenAI/Anthropic) = **zusätzlich**; Alltagshebel: Portal, Creat
 | #26–#30 | Vergleich Planungs-/example-AGENTS; EN Kommentare, 11 Sprachen; PRs example | [AGENTS.md](AGENTS.md) angeglichen |
 | #27–#28 mcm1957 | Lesbare Links; Forum verlinkt `AGENTS.md` → agents.md — Code/Backticks | URLs in README/REGELWERK |
 | #29 OliverIO | `npm run translate` unzuverlässig | AGENTS: translate + KI-Nachkontrolle (#31 Bluefox) |
-| #31 Bluefox | example-URL; wartet auf PRs; Translate-Workflow | [ioBroker.example #144–#148](https://github.com/ioBroker/ioBroker.example/pulls?q=is%3Apr+author%3Acrunchip77+is%3Aopen) (offen) |
+| #31 Bluefox | example-URL; PRs → create-adapter; Translate (#146 beide Wege ok) | #144–#149 offen |
+| mcm1957 (Nachzug) | `docs/`, `DEVELOPMENT.md`, kein GitHub/tgz-Install; `iob add` | [example #149](https://github.com/ioBroker/ioBroker.example/pull/149) |
 
 - **Hinweise allein** (Forum, isolierter Guide) greifen oft nicht — Einstieg ist der Chat.
 - **Primärer Hebel:** Regeln **mit** dem Creator ins Repo legen (`AGENTS.md` / `CLAUDE.md`).
