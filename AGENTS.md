@@ -61,7 +61,7 @@ Danach erst Geräte-Logik, Tests, README — keine zweite Projektstruktur erfind
 |--------|-----|
 | Basis | `@iobroker/adapter-core`, `async`/`await`, keine Callbacks |
 | Admin | **admin3** = `admin/jsonConfig.json` (+ i18n); Pflicht bei **neuen** Adaptern laut [repositories-README](https://github.com/ioBroker/ioBroker.repositories/blob/master/README.md). **Keine** neue `index_m.html` / Materialize |
-| i18n | `admin/i18n/<lang>/translations.json`; neue Texte **englisch**; alle **11** ioBroker-Sprachen (`en`, `de`, `ru`, `pt`, `nl`, `fr`, `it`, `es`, `pl`, `uk`, `zh-cn`) — `npm run translate`, danach prüfen ob noch Englisch in anderen Sprachen steht und ggf. selbst übersetzen (Forum #29/#31); kein `words.js` |
+| i18n | `admin/i18n/<lang>.json` (Creator/jsonConfig); neue Texte **englisch**; alle **11** ioBroker-Sprachen (`en`, `de`, `ru`, `pt`, `nl`, `fr`, `it`, `es`, `pl`, `uk`, `zh-cn`) — `npm run translate`, danach prüfen ob noch Englisch in anderen Sprachen steht und ggf. selbst übersetzen (Forum #29/#31); kein `words.js` |
 | Objekte | `device` / `channel` / `folder` → `state` auf letzter Ebene; **alle** Eltern anlegen; IDs `A-Za-z0-9-_` |
 | Rollen | Gültige [State Roles](https://www.iobroker.com/docs/dev/stateroles.md) — nicht überall `role: "state"` |
 | Timer | `this.setTimeout` / `this.setInterval`; in **`onUnload`** alles räumen (**Compact Mode** testen) |
@@ -73,7 +73,7 @@ Danach erst Geräte-Logik, Tests, README — keine zweite Projektstruktur erfind
 | Dateien | Eigene Dateien über ioBroker-Dateispeicher, nicht `/opt/iobroker` selbst bauen |
 | Sprache im Repo | Code, **Kommentare**, Commits, README, Logs **englisch** (Review/Wartung; Forum #26/#27) |
 | README | Englisch; keine `npm install`-Install-Anleitung im README |
-| TypeScript | Strikte Typen, kein unnötiges `any`; JS mit JSDoc |
+| TypeScript | Strikte Typen, kein unnötiges `any`; JS mit JSDoc; ESLint mit `@iobroker/eslint-config` |
 | Fehler | `try`/`catch`, `this.log.error`/`warn` mit **kurzem Kontext** |
 | Git | **Kein** amend/rebase/force-push ohne **ausdrückliche** Nutzerfreigabe (ticaki / example-Vorlage) |
 | Diff | **Minimal** — funktionierenden Bestand außerhalb der Aufgabe nicht umschreiben |
@@ -85,7 +85,7 @@ Scripts/Deps/`package.json`-Scripts am **bestehenden Repo** ausrichten; Mocha-`t
 ## 3. Test, Release, Latest
 
 - GitHub Actions (Paket + Integration) **grün** vor Veröffentlichung  
-- ESLint: `@iobroker/eslint-config`  
+- Lint vor Release: `npm run lint` — ESLint-Regeln siehe **§2** (TypeScript / `@iobroker/eslint-config`)  
 - Release: `@alcalzone/release-script`, Changelog `### **WORK IN PROGRESS**`, `common.news` nur für Versionen auf npm — **nur der Mensch** startet das Release-Skript (KI nicht, kein Dry-Run)  
 - Eigene Releases: `@iobroker/testing` ≥ **6.3.4**, ggf. `@iobroker/legacy-testing` **4.0.7**  
 - Adapter Check: https://www.iobroker.dev/adapter-check · https://adapter-check.iobroker.in/ · `npx @iobroker/repochecker <repo>`  
