@@ -19,7 +19,7 @@ Ziel: Nutzer und KI **erreichen, bevor** unnötig neuer Code oder blinde PRs ent
 | Agent-Anweisung (neuer Adapter) | **[AGENTS.md](AGENTS.md)** |
 | PR am bestehenden Adapter-Repo | **[pr-bestehende-adapter.md](pr-bestehende-adapter.md)** |
 | KI-Prompt (eine Seite) | **[SKILL-KURZ.md](SKILL-KURZ.md)** |
-| Vollständiger Skill | [skill-ai-adapter-entwicklung.md](skill-ai-adapter-entwicklung.md) (DE) · [skill-ai-adapter-development.md](skill-ai-adapter-development.md) (EN) |
+| Langer Skill (**Phase A**, Chat ohne Repo) | [skill-ai-adapter-entwicklung.md](skill-ai-adapter-entwicklung.md) (DE) · [skill-ai-adapter-development.md](skill-ai-adapter-development.md) (EN) — im Adapter-Repo gilt [example-AGENTS](https://github.com/ioBroker/ioBroker.example/blob/master/TypeScriptReact/AGENTS.md) |
 
 ---
 
