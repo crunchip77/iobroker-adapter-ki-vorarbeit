@@ -1,10 +1,15 @@
-# ioBroker adapter development — AI skill (tool-agnostic)
+# ioBroker adapter development — AI skill (tool-agnostic, **phase A**)
 
-Use this text as a system prompt, Copilot instruction, AGENTS.md, custom GPT, or project instruction. It is **not** tied to one editor or vendor.
+For **chat without an open adapter repo**: search → creator → then follow the project **`AGENTS.md`** (phase B), not this file. System prompt, custom GPT, … — **not** tied to one editor.
 
-**In this repository (not chat-only):** [REGELWERK.md](REGELWERK.md) · [AGENTS.md](AGENTS.md) (short; new adapter) · [example AGENTS](https://github.com/ioBroker/ioBroker.example/blob/master/TypeScriptReact/AGENTS.md) (creator draft) · [pr-bestehende-adapter.md](pr-bestehende-adapter.md) (PR). Copy-paste: [SKILL-KURZ.md](SKILL-KURZ.md).
+| Phase | Canonical |
+|-------|-----------|
+| **A** — search, **no** repo yet | this skill · [SKILL-KURZ.md](SKILL-KURZ.md) · [AGENTS.md](AGENTS.md) (short DE) |
+| **B** — inside `ioBroker.*` after creator | [ioBroker.example/AGENTS.md](https://github.com/ioBroker/ioBroker.example/blob/master/TypeScriptReact/AGENTS.md) (create-adapter; forum [#86080](https://forum.iobroker.net/topic/86080/bevor-die-ki-einen-adapter-baut)) |
 
-**Live rules win.** If this skill disagrees with the portals below, follow the live page.
+**Also in the planning repo:** [REGELWERK.md](REGELWERK.md) · [pr-bestehende-adapter.md](pr-bestehende-adapter.md) (PR on an **existing** adapter — **not** in creator `AGENTS.md`).
+
+**Live rules win** (portal, repositories README). If this conflicts with phase B, follow the **project `AGENTS.md`**.
 
 - Developer portal (start here): https://www.iobroker.dev/
 - Adapter Creator (web): https://adapter-creator.iobroker.in/ (docs) · https://www.iobroker.dev/create-adapter (portal — sometimes slow/down; fall back to other URL or `npx`)
@@ -98,45 +103,35 @@ Requirements commonly stated: Node.js ≥ 18, npm ≥ 9; path **without spaces**
 
 **Creator reality:** prefer `npx @iobroker/create-adapter@latest`. Web UI and templates may need follow-up work; [create-adapter](https://github.com/ioBroker/create-adapter) maintenance is a known topic — still no AI-generated scaffold instead.
 
-After the creator finishes, you may implement **device logic, parsing, tests, README wording**. You still must not invent a second project structure.
+After the creator: **read the project `AGENTS.md` (phase B).** You may implement **device logic, parsing, tests, docs** — do not invent a second project structure.
 
 Optional Copilot template (community): https://github.com/DrozmotiX/ioBroker-Copilot-Instructions
 
 ---
 
-## 4. What the model gets wrong — do this instead
+## 4. Common AI mistakes (short — details in project `AGENTS.md`)
 
-Source: [AI developer guide](https://github.com/Jey-Cee/iobroker-ai-developer-guide) and [repositories README — coding best practices](https://github.com/ioBroker/ioBroker.repositories#development-and-coding-best-practices).
+Sources: [AI developer guide](https://github.com/Jey-Cee/iobroker-ai-developer-guide), [repositories README](https://github.com/ioBroker/ioBroker.repositories#development-and-coding-best-practices); full list in the shipped **`AGENTS.md`**.
 
 | Do not | Do |
 |--------|-----|
-| `admin/index_m.html` as the only new UI | jsonConfig (`admin/jsonConfig.json` / `.json5`), i18n files. New adapters need an **admin3** dialog; Admin2 is optional. |
-| `role: "state"` on everything | Valid [state roles](https://github.com/ioBroker/ioBroker/blob/master/doc/STATE_ROLES.md) — [docs](https://www.iobroker.com/docs/dev/stateroles.md). Type detector: https://github.com/ioBroker/ioBroker.type-detector (portal tool on iobroker.dev, login). |
-| States nested under states | `device` / `channel` / `folder` → `state` on the last level. Create **every** parent object. IDs: preferably `A-Za-z0-9-_`, no spaces/special chars. Schema: https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/objectsschema.md |
-| Node `setTimeout` / `setInterval` | `adapter.setTimeout` / `adapter.setInterval` and matching clear. **Clear all** timers, connections, ports, servers in `unload`. Compact mode: start → run → stop → nothing left → start again. |
+| AI/copied scaffold or `io-package` | creator only (§3); then repo `AGENTS.md` |
+| `admin/index_m.html` as new UI | jsonConfig + i18n (**admin3**) |
+| `role: "state"` everywhere | valid [state roles](https://www.iobroker.com/docs/dev/stateroles.md) |
+| `setObject` on every start | `setObjectNotExistsAsync` / `extendObjectAsync` |
+| change `common.states` enum without reset | `extendObjectAsync` with `states: null`, then new list |
+| ignore `ack` | values `ack=true`, commands `ack=false` |
+| global `setTimeout` | `adapter.setTimeout` / `setInterval`, clear all in `unload` |
 | `process.exit()` | `adapter.terminate()` |
-| Passwords in logs or plain native | `encryptedNative` + `protectedNative`; js-controller / admin dependencies as in the README. Never log secrets, not even at debug. |
-| `setObject` by default | `setObjectNotExists` or `extendObject` (history/custom settings). |
-| Ignore `ack` | Final values `ack=true`; commands `ack=false`. |
-| German README or German-only logs | README **English only**. Logs English unless copied 1:1 from an external API. Extra languages: `doc/<lang>/` + `common.docs`. |
-| Hard-coded UI strings in jsonConfig | i18n structure; translator https://translator.iobroker.in/ ; Weblate https://weblate.iobroker.net/ |
-| Invented tests / missing CI | Keep creator workflow `test-and-release.yml` (package + integration). Extra tests are fine. |
-| `schedule` / cron libs to poll a cloud API | `setTimeout` chaining; randomize if many users would hit the same second. Do not pile requests if the previous call is still running. |
-| Own files under `/opt/iobroker` | ioBroker file storage. |
-| Access via the database | `@iobroker/adapter-core` only. |
-| `bind` as name for a **remote** device IP | Own server: `port`, `bind` / `v6bind`. Remote host: `ip`, not `bind`. |
-| vis-2 widget named arbitrarily | `vis-2-widget-xxxx`. |
-| Words `ioBroker` or `Adapter` in `common.title` | Short English title; translations in `titleLang` (languages, not German „Länge“). |
-| Unused `www`, `widgets`, `docs`, `admin/tab_m.html` | Delete if unused. No `adminTab` unless discussed with core (@Apollon77). |
-| ESLint from memory | `@iobroker/eslint-config`. |
+| dev docs in README | **`DEVELOPMENT.md`**; README English, **no** GitHub/tgz/git-npm install — users: Admin or `iob add` |
+| ignore `docs/en`, `docs/de`, … | use existing repo docs |
+| non-English code/comments in adapter repos | English code, commits, logs, README |
+| i18n EN+DE only | **11** languages; `admin/i18n/<lang>.json` (creator); `npm run translate` **or** translate all yourself — no leftover English |
+| `bind` for remote IP | listener: `bind`/`v6bind`; target: `ip` |
+| amend/rebase/force-push | only with explicit user approval |
+| invented ESLint | `@iobroker/eslint-config`, `npm run lint` |
 
-Adapter reference: https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/adapterref.md  
-Security: https://www.iobroker.com/docs/dev/adaptersecurity.md  
-Logging: https://www.iobroker.com/docs/dev/logging.md  
-JSON-Config: https://www.iobroker.com/docs/dev/adapterjsonconfig.md  
-Example README / structure: https://github.com/foxriver76/ioBroker.denon
-
-If there is an external connection, implement `info.connection` (object in io-package) so Admin can show green / yellow / red.
+More: [adapter reference](https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/adapterref.md), [jsonConfig](https://www.iobroker.com/docs/dev/adapterjsonconfig.md), `info.connection` for connection state.
 
 ---
 
@@ -144,7 +139,7 @@ If there is an external connection, implement `info.connection` (object in io-pa
 
 - Local: [dev-server](https://www.iobroker.com/docs/dev/devserver.md) — not the production house installation.
 - Tests: https://www.iobroker.com/docs/dev/adaptertesting.md — GitHub Actions must be **green** before users or npm.
-- Translations: new strings in **English**; all **11** ioBroker languages in `admin/i18n/` — `npm run translate`, then check other languages for leftover English and translate manually if needed (translate script is not always reliable); Weblate (https://github.com/ioBrokerTranslator/doc).
+- Translations: as in project `AGENTS.md` (11 languages, `admin/i18n/<lang>.json` or React path); Weblate when needed.
 - Type detector test tool: on https://www.iobroker.dev/ (login).
 
 ---
@@ -163,7 +158,7 @@ CLI: `npx @iobroker/repochecker <github-repo-url> [branch]`
 Canonical requirement list: [repositories README](https://github.com/ioBroker/ioBroker.repositories/blob/master/README.md) and [publish docs](https://www.iobroker.com/docs/dev/adapterpublish.md). In short:
 
 - GitHub repo `ioBroker.<name>` (capital **B**); `package.json` `name` lowercase `iobroker.<name>`; GitHub **topics** set.
-- README: English, what it does, **link to device/manufacturer**, usable setup, `## Changelog`, `## License` last. No `npm install` / GitHub-install instructions. Docs details: https://www.iobroker.com/docs/dev/adapterdocs.md
+- README English (what, device, config); `## Changelog` / `## License` last; install only **Admin** / `iob add` — see project `AGENTS.md`. https://www.iobroker.com/docs/dev/adapterdocs.md
 - License in io-package **and** `LICENSE` file.
 - `common.type`, `connectionType`, `dataSource`, `authors`; `package.json` `author`.
 - npm package published; **`npm owner add bluefox iobroker.<name>`** (invite must be accepted — retry if expired).
@@ -210,35 +205,20 @@ Commercial / paid adapters: rules in the repositories README — contact info@io
 
 ---
 
-## 9. Links from https://www.iobroker.dev/ (portal home)
+## 9. Portal
 
-Keep this list next to the live homepage; labels match the portal.
-
-| Portal item | URL / note |
-|-------------|------------|
-| Documentation | https://www.iobroker.com/docs/ (dev chapter: adapterdev, best practices, publish) |
-| Best Practices | Portal card → https://www.iobroker.com/docs/dev/bestpractices.md |
-| Review Checklist | Portal card → also https://github.com/ioBroker/ioBroker.repositories/blob/master/REVIEW_CHECKLIST.md |
-| Developer forum | https://forum.iobroker.net/category/8/entwicklung |
-| Tester feedback | https://forum.iobroker.net/category/91/tester |
-| Telegram (Development Starters) | linked from the portal; invite https://t.me/+gsX-e8k4mLtmZjZk |
-| Telegram (Development EN/DE) | linked from the portal |
-| Discord | linked from the portal |
-| Adapter Creator | https://adapter-creator.iobroker.in/ · https://www.iobroker.dev/create-adapter (portal can be flaky) |
-| Adapter Check | https://www.iobroker.dev/adapter-check |
-| Weblate | https://weblate.iobroker.net/ |
-| Type Detector | portal tool (login) + https://github.com/ioBroker/ioBroker.type-detector |
+Current cards: https://www.iobroker.dev/ (creator, adapter check, review checklist, Weblate, type detector, forum/Telegram). Docs: https://www.iobroker.com/docs/dev/
 
 ---
 
-## 10. One paragraph the human can paste to any AI
+## 10. Paste block for any AI (phase A)
+
+For daily use: [SKILL-KURZ.md](SKILL-KURZ.md). After the creator, follow the **project `AGENTS.md`**.
 
 ```
-You are helping with an ioBroker adapter. Follow https://github.com/Jey-Cee/iobroker-ai-developer-guide
-and https://www.iobroker.dev/ . Before writing any adapter files: search the official adapter list,
-npm, GitHub ioBroker.*, AdapterRequests, and the forum. Prefer using or extending an existing adapter.
-If we truly need a new one, we file/claim an AdapterRequests issue first, then scaffold only with
-npx @iobroker/create-adapter@latest (or web creators above). jsonConfig, valid state roles,
-adapter.setTimeout, unload/compact mode, English README, Adapter Check, then latest via iobroker.dev.
-Do not copy another adapter’s package files. Live repository README wins if anything conflicts.
+You help with an ioBroker adapter. https://www.iobroker.dev/ and https://github.com/Jey-Cee/iobroker-ai-developer-guide .
+BEFORE adapter files: search (sources-dist, npm, GitHub, AdapterRequests, forum) — USE, CONTRIBUTE, or NEW.
+No scaffold without confirmation. Scaffold only: npx @iobroker/create-adapter@latest.
+Then follow AGENTS.md in the repo (official template: ioBroker.example). PRs on existing adapters: fork, small PRs.
+Do not copy package/io-package files. Latest only after adapter check and npm.
 ```
