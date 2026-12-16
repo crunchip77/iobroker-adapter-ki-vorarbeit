@@ -40,7 +40,7 @@ Gerüst **nur**: `npx @iobroker/create-adapter@latest` oder Web: https://adapter
 - Rollen: gültige [State Roles](https://www.iobroker.com/docs/dev/stateroles.md), nicht überall `state`
 - Timer: `adapter.setTimeout`/`setInterval`, in **`unload`** alles räumen (Compact Mode!)
 - Kein `process.exit()` — `adapter.terminate()`
-- README, Code, Kommentare, Commits, Logs: **englisch** · i18n: neue Texte EN, **11** Sprachen; `npm run translate`, danach verbleibendes Englisch in anderen Sprachen prüfen/übersetzen
+- README, Code, Kommentare, Commits, Logs: **englisch** · Dev-Doku: `DEVELOPMENT.md` · README: kein GitHub/tgz-Install (Nutzer: Admin / `iob add`) · i18n: EN, **11** Sprachen; `translate` oder selbst übersetzen, am Ende keine Rest-Englisch-Sprachen
 - Passwörter: `encryptedNative`/`protectedNative`
 - Basis: `@iobroker/adapter-core`
 

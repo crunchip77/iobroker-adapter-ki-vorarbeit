@@ -2,7 +2,7 @@
 
 > Kompakte Agent-Anweisung für dieses Planungs-Repo und für `ioBroker.*`-Projekte.  
 > Ergänzt [SKILL-KURZ.md](SKILL-KURZ.md) und die langen Skills — ersetzt sie nicht.  
-> **Neue Adapter aus dem Creator:** maßgeblich die offizielle Vorlage [ioBroker.example TypeScriptReact/AGENTS.md](https://github.com/ioBroker/ioBroker.example/blob/master/TypeScriptReact/AGENTS.md) (Entwurf; PRs dorthin).  
+> **Neue Adapter aus dem Creator:** maßgeblich [ioBroker.example TypeScriptReact/AGENTS.md](https://github.com/ioBroker/ioBroker.example/blob/master/TypeScriptReact/AGENTS.md) (u. a. Forum [#86080](https://forum.iobroker.net/topic/86080/bevor-die-ki-einen-adapter-baut), example-PRs #144–#149, create-adapter). Diese Datei = **Kurzfassung DE**.  
 > Bei Widerspruch: **live** [iobroker.dev](https://www.iobroker.dev/), [Repositories-README](https://github.com/ioBroker/ioBroker.repositories/blob/master/README.md), [AI-Guide](https://github.com/Jey-Cee/iobroker-ai-developer-guide).
 
 ---
@@ -19,11 +19,12 @@
 **Kein** neues Repo/`io-package.json`, bis gesucht und entschieden: **nutzen | mitmachen | wirklich neu**.  
 Fork eines **bestehenden** Adapters zum Mithelfen ist ok.
 
-**Suchen:**
+**Suchen** (wie in der offiziellen example-`AGENTS.md`):
 
 - UI: https://www.iobroker.com/adapters  
-- Maschinenlesbar: https://raw.githubusercontent.com/ioBroker/ioBroker.repositories/master/sources-dist.json (`meta` → `io-package.json` vergleichen)  
-- npm (`iobroker.*`), GitHub (`ioBroker.*`, Community-Org), [AdapterRequests](https://github.com/ioBroker/AdapterRequests/issues) (offen + zu), Forum
+- [`sources-dist.json`](https://raw.githubusercontent.com/ioBroker/ioBroker.repositories/master/sources-dist.json) (`meta` / `io-package.json`)  
+- npm `iobroker.*`, GitHub ioBroker-Org + [Community Adapters](https://github.com/iobroker-community-adapters)  
+- [AdapterRequests](https://github.com/ioBroker/AdapterRequests/issues) (offen **und** geschlossen), Forum
 
 **Kurz ausgeben:**
 
@@ -32,6 +33,12 @@ Suchergebnis — Gerät/API:
 Vorhandene Adapter:
 Empfehlung: NUTZEN | MITMACHEN | NEU — weil:
 ```
+
+- **NUTZEN:** bestehender Adapter reicht — kein neues Projekt.  
+- **MITMACHEN:** Fork am bestehenden Repo — kein zweiter Adapter fürs gleiche Gerät ohne Nutzer-OK.  
+- **NEU:** erst nach Suche + Nutzer-Zustimmung.
+
+**Kein** `io-package.json`, GitHub-Repo oder volles Gerüst, bis **NUTZEN | MITMACHEN | NEU** bestätigt ist.
 
 Nur bei **NEU:** AdapterRequests — vorhandenes Issue **kommentieren** („ich entwickle“, später Repo-Link) oder **neues** Issue anlegen. Maintainer-Zuweisung ist **kein** Pflicht-Stopp vor dem Creator (Antrag auf Latest erst wenn Adapter auf npm ist).
 
@@ -61,7 +68,7 @@ Danach erst Geräte-Logik, Tests, README — keine zweite Projektstruktur erfind
 |--------|-----|
 | Basis | `@iobroker/adapter-core`, `async`/`await`, keine Callbacks |
 | Admin | **admin3** = `admin/jsonConfig.json` (+ i18n); Pflicht bei **neuen** Adaptern laut [repositories-README](https://github.com/ioBroker/ioBroker.repositories/blob/master/README.md). **Keine** neue `index_m.html` / Materialize |
-| i18n | `admin/i18n/<lang>.json` (Creator/jsonConfig); neue Texte **englisch**; alle **11** ioBroker-Sprachen (`en`, `de`, `ru`, `pt`, `nl`, `fr`, `it`, `es`, `pl`, `uk`, `zh-cn`) — `npm run translate`, danach prüfen ob noch Englisch in anderen Sprachen steht und ggf. selbst übersetzen (Forum #29/#31); kein `words.js` |
+| i18n | `admin/i18n/<lang>.json` (Creator/jsonConfig); neue Texte **englisch**; **11** Sprachen; `npm run translate` **oder** alle Sprachen selbst übersetzen — am Ende jede Sprache vollständig, kein Rest-Englisch; `translate` ist nicht immer vollständig (danach nachprüfen); kein `words.js` |
 | Objekte | `device` / `channel` / `folder` → `state` auf letzter Ebene; **alle** Eltern anlegen; IDs `A-Za-z0-9-_` |
 | Rollen | Gültige [State Roles](https://www.iobroker.com/docs/dev/stateroles.md) — nicht überall `role: "state"` |
 | Timer | `this.setTimeout` / `this.setInterval`; in **`onUnload`** alles räumen (**Compact Mode** testen) |
@@ -72,7 +79,8 @@ Danach erst Geräte-Logik, Tests, README — keine zweite Projektstruktur erfind
 | Config-Namen | Eigener Server: `port`, `bind` / `v6bind`; **Ziel-IP:** `ip`, nicht `bind` |
 | Dateien | Eigene Dateien über ioBroker-Dateispeicher, nicht `/opt/iobroker` selbst bauen |
 | Sprache im Repo | Code, **Kommentare**, Commits, README, Logs **englisch** (Review/Wartung; Forum #26/#27) |
-| README | Englisch; keine `npm install`-Install-Anleitung im README |
+| Doku | Vorhandene `docs/en`, `docs/de`, … nutzen; **Entwickler**-Doku in `DEVELOPMENT.md`, nicht README |
+| README | Englisch (Was, Geräte, Config, States); **kein** Install über GitHub/tgz/git-npm — Nutzer: Admin oder `iob add <adapter>`; Changelog/License am Ende |
 | TypeScript | Strikte Typen, kein unnötiges `any`; JS mit JSDoc; ESLint mit `@iobroker/eslint-config` |
 | Fehler | `try`/`catch`, `this.log.error`/`warn` mit **kurzem Kontext** |
 | Git | **Kein** amend/rebase/force-push ohne **ausdrückliche** Nutzerfreigabe (ticaki / example-Vorlage) |

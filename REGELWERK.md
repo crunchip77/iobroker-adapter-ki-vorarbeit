@@ -27,7 +27,7 @@
 | Offiziell | Portal, Guide, repositories-README | Maßgeblich für Aufnahme und Review |
 | Creator-Entwurf (Core) | [ioBroker.example TypeScriptReact/AGENTS.md](https://github.com/ioBroker/ioBroker.example/blob/master/TypeScriptReact/AGENTS.md) | Liefert künftig mit überarbeitetem create-adapter — **Entwurf**, Forum [#24](https://forum.iobroker.net/topic/86080/bevor-die-ki-einen-adapter-baut/24) |
 
-**Ziel (Forum / Maintainer):** eine **gepflegte** Variante direkt im [create-adapter](https://github.com/ioBroker/create-adapter)-Output (Forum [#31](https://forum.iobroker.net/topic/86080/bevor-die-ki-einen-adapter-baut/31): PRs gegen example-AGENTS). Planungs-[AGENTS.md](AGENTS.md) ist **Input**/Kurzfassung — an example-Vorlage angeglichen (EN, 11 Sprachen); **nicht** zweite Wahrheit.
+**Ziel (Forum / Maintainer):** [ioBroker.example/AGENTS.md](https://github.com/ioBroker/ioBroker.example/blob/master/TypeScriptReact/AGENTS.md) (Forum [#86080](https://forum.iobroker.net/topic/86080/bevor-die-ki-einen-adapter-baut), PRs #144–#149 **merged**, [Post 1367940](https://forum.iobroker.net/post/1367940) → create-adapter). Planungs-[AGENTS.md](AGENTS.md) = **deutsche Kurzfassung**; bei Widerspruch gilt example + live-Doku.
 
 **Forum-Hinweis:** Nackter Dateiname `AGENTS.md` kann zu [agents.md](https://agents.md/) verlinken — im Forum volle GitHub-URL oder `` `AGENTS.md` `` (#28).
 
